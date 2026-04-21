@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerramientos del Norte S.L.U. | Cerramientos en Bizkaia</title>
+  <meta name="description" content="Empresa familiar con más de 30 años en cerramientos industriales y comerciales en Bizkaia. Presupuesto gratuito sin compromiso. Llámanos: 944 409 314" />
+  <meta name="keywords" content="cerramientos Bizkaia, cerramientos industriales, cerramientos metálicos, Basauri, cerramientos comerciales, puertas industriales" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --steel: #1a2332;
+      --steel-mid: #243347;
+      --steel-light: #2e4060;
+      --orange: #e8580a;
+      --orange-light: #f57c2b;
+      --cream: #f5f1eb;
+      --warm-white: #faf8f5;
+      --text-dark: #111827;
+      --text-mid: #374151;
+      --text-muted: #6b7280;
+      --border: #e5e0d8;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26, 35, 50, 0.97);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      border-bottom: 1px solid rgba(232, 88, 10, 0.3);
+    }
+    .nav-logo {
+      display: flex; flex-direction: column; line-height: 1;
+    }
+    .nav-logo .brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem; letter-spacing: 2px;
+      color: var(--cream);
+    }
+    .nav-logo .sub {
+      font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--orange);
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(245,241,235,0.75);
+      text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange);
+      color: white; text-decoration: none;
+      padding: 0.55rem 1.4rem;
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      transition: background 0.2s, transform 0.15s;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+    .nav-cta:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--cream); display: block; transition: all 0.3s; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      background: var(--steel);
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+    }
+    .hero-texture {
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px);
+      pointer-events: none;
+    }
+    .hero-diagonal {
+      position: absolute; right: 40%; top: 0; bottom: 0; width: 120px;
+      background: linear-gradient(135deg, transparent 49%, var(--orange) 49%, var(--orange) 51%, transparent 51%);
+      opacity: 0.15; pointer-events: none;
+    }
+    .hero-left {
+      display: flex; flex-direction: column;
+      justify-content: center; padding: 120px 5% 80px 8%;
+      position: relative; z-index: 2;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232, 88, 10, 0.15);
+      border: 1px solid rgba(232, 88, 10, 0.4);
+      padding: 6px 16px; width: fit-content;
+      margin-bottom: 2rem;
+    }
+    .hero-badge span { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); font-weight: 600; }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--orange); border-radius: 50%; display: block; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      line-height: 0.9; letter-spacing: 2px;
+      color: var(--cream); margin-bottom: 1.5rem;
+    }
+    .hero-title .accent { color: var(--orange); }
+    .hero-subtitle {
+      font-size: 1.15rem; font-weight: 300;
+      color: rgba(245,241,235,0.7);
+      line-height: 1.7; max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-subtitle strong { color: var(--cream); font-weight: 600; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--orange);
+      color: white; text-decoration: none;
+      padding: 1rem 2rem; font-size: 0.95rem;
+      font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 10px;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: all 0.2s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,88,10,0.4); }
+
+    .btn-secondary {
+      color: var(--cream); text-decoration: none;
+      padding: 1rem 2rem; font-size: 0.95rem;
+      font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(245,241,235,0.3);
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--cream); background: rgba(245,241,235,0.05); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(245,241,235,0.1);
+    }
+    .stat-item { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem; line-height: 1;
+      color: var(--orange);
+    }
+    .stat-label { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(245,241,235,0.5); }
+
+    .hero-right {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      padding: 120px 6% 80px;
+    }
+
+    /* Industrial illustration panel */
+    .hero-visual {
+      width: 100%; max-width: 460px;
+      background: var(--steel-mid);
+      border: 1px solid rgba(232,88,10,0.2);
+      position: relative; overflow: hidden;
+      padding: 2.5rem;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--orange), transparent);
+    }
+    .contact-card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem; letter-spacing: 2px;
+      color: var(--cream); margin-bottom: 0.5rem;
+    }
+    .contact-card-sub {
+      font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 2rem;
+    }
+    .mini-form { display: flex; flex-direction: column; gap: 1rem; }
+    .mini-form input, .mini-form textarea, .mini-form select {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(245,241,235,0.15);
+      color: var(--cream); padding: 0.85rem 1rem;
+      font-family: 'Barlow', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color 0.2s;
+      width: 100%;
+    }
+    .mini-form input::placeholder, .mini-form textarea::placeholder { color: rgba(245,241,235,0.35); }
+    .mini-form input:focus, .mini-form textarea:focus, .mini-form select:focus { border-color: var(--orange); }
+    .mini-form select { cursor: pointer; appearance: none; }
+    .mini-form select option { background: var(--steel); }
+    .mini-form textarea { resize: vertical; min-height: 90px; }
+    .form-privacy {
+      font-size: 0.72rem; color: rgba(245,241,235,0.4);
+      line-height: 1.5; margin-top: 0.5rem;
+    }
+    .contact-info-strip {
+      margin-top: 1.5rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(245,241,235,0.1);
+      display: flex; flex-direction: column; gap: 0.65rem;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.85rem; color: rgba(245,241,235,0.65);
+    }
+    .contact-item .icon { font-size: 1rem; width: 20px; text-align: center; }
+    .contact-item a { color: inherit; text-decoration: none; }
+    .contact-item a:hover { color: var(--orange); }
+
+    /* ─── TRUST BAR ─── */
+    #trust-bar {
+      background: var(--orange);
+      padding: 1rem 5%;
+      display: flex; align-items: center; justify-content: center;
+      gap: 3rem; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: white;
+    }
+    .trust-icon { font-size: 1.2rem; }
+
+    /* ─── BENEFICIOS ─── */
+    #beneficios {
+      padding: 7rem 5%;
+      background: var(--warm-white);
+    }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--orange); font-weight: 700; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 1; letter-spacing: 1px;
+      color: var(--steel); margin-bottom: 1.5rem;
+    }
+    .section-title .accent { color: var(--orange); }
+    .section-desc {
+      font-size: 1.05rem; color: var(--text-mid);
+      line-height: 1.75; max-width: 560px; font-weight: 300;
+    }
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      margin-top: 4rem;
+      background: var(--border);
+      border: 1.5px solid var(--border);
+    }
+    .benefit-card {
+      background: var(--warm-white);
+      padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+    .benefit-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--orange);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .benefit-card:hover::before { transform: scaleX(1); }
+    .benefit-card:hover { background: #fff; }
+    .benefit-icon {
+      font-size: 2.2rem; margin-bottom: 1.2rem; display: block;
+    }
+    .benefit-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem; letter-spacing: 1px;
+      color: var(--steel); margin-bottom: 0.75rem;
+    }
+    .benefit-text {
+      font-size: 0.9rem; color: var(--text-mid);
+      line-height: 1.7; font-weight: 300;
+    }
+
+    /* ─── SERVICIOS ─── */
+    #servicios {
+      background: var(--steel);
+      padding: 7rem 5%;
+      position: relative; overflow: hidden;
+    }
+    #servicios::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.02) 60px, rgba(255,255,255,0.02) 61px);
+      pointer-events: none;
+    }
+    #servicios .section-title { color: var(--cream); }
+    #servicios .section-desc { color: rgba(245,241,235,0.6); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin-top: 4rem;
+    }
+    .service-card {
+      background: var(--steel-mid);
+      border: 1px solid rgba(232,88,10,0.15);
+      padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+      transition: all 0.3s; cursor: default;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; width: 3px; height: 0;
+      background: var(--orange);
+      transition: height 0.3s;
+    }
+    .service-card:hover { border-color: rgba(232,88,10,0.4); transform: translateY(-4px); }
+    .service-card:hover::after { height: 100%; }
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem; line-height: 1;
+      color: rgba(232,88,10,0.15); position: absolute;
+      top: 1.5rem; right: 1.5rem;
+    }
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .service-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; letter-spacing: 1px;
+      color: var(--cream); margin-bottom: 0.75rem;
+    }
+    .service-text {
+      font-size: 0.88rem; color: rgba(245,241,235,0.6);
+      line-height: 1.7; font-weight: 300;
+    }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--orange); text-decoration: none;
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-top: 1.5rem; transition: gap 0.2s;
+    }
+    .service-link:hover { gap: 10px; }
+
+    /* ─── PROCESO ─── */
+    #proceso {
+      padding: 7rem 5%;
+      background: var(--cream);
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0; margin-top: 4rem;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute; top: 32px; left: 12.5%; right: 12.5%;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--orange) 0, var(--orange) 40px, transparent 40px, transparent 60px);
+    }
+    .step {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 0 1.5rem;
+    }
+    .step-num {
+      width: 64px; height: 64px;
+      background: var(--steel);
+      color: var(--cream);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      margin-bottom: 1.5rem;
+    }
+    .step.active .step-num { background: var(--orange); }
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem; letter-spacing: 1px;
+      color: var(--steel); margin-bottom: 0.75rem;
+    }
+    .step-text {
+      font-size: 0.85rem; color: var(--text-mid);
+      line-height: 1.6; font-weight: 300;
+    }
+
+    /* ─── TESTIMONIOS ─── */
+    #testimonios {
+      padding: 7rem 5%;
+      background: var(--warm-white);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin-top: 4rem;
+    }
+    .testimonial {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      position: relative;
+    }
+    .testimonial::before {
+      content: '"';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem; line-height: 1;
+      color: var(--orange); opacity: 0.15;
+      position: absolute; top: 1rem; right: 1.5rem;
+    }
+    .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 1.2rem; letter-spacing: 3px; }
+    .testimonial-text {
+      font-size: 0.95rem; font-style: italic;
+      color: var(--text-mid); line-height: 1.75;
+      margin-bottom: 1.5rem; font-weight: 300;
+    }
+    .testimonial-text strong { color: var(--text-dark); font-style: normal; font-weight: 600; }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .author-avatar {
+      width: 44px; height: 44px;
+      background: var(--steel);
+      color: var(--cream);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .author-name { font-size: 0.9rem; font-weight: 700; color: var(--steel); }
+    .author-role { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* ─── SOBRE NOSOTROS ─── */
+    #nosotros {
+      background: var(--steel);
+      padding: 7rem 5%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    #nosotros::after {
+      content: '';
+      position: absolute; top: 0; right: 45%; bottom: 0; width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(232,88,10,0.3), transparent);
+    }
+    #nosotros .section-title { color: var(--cream); }
+    #nosotros .section-desc { color: rgba(245,241,235,0.65); max-width: 100%; }
+    .nosotros-values {
+      margin-top: 2.5rem;
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .value-row {
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .value-dot {
+      width: 8px; height: 8px; background: var(--orange);
+      flex-shrink: 0; margin-top: 7px;
+    }
+    .value-content {}
+    .value-title { font-weight: 700; color: var(--cream); font-size: 0.9rem; margin-bottom: 3px; }
+    .value-text { font-size: 0.85rem; color: rgba(245,241,235,0.55); line-height: 1.6; }
+
+    .nosotros-right { position: relative; }
+    .nosotros-card {
+      background: var(--steel-mid);
+      border: 1px solid rgba(232,88,10,0.2);
+      padding: 2.5rem;
+    }
+    .nosotros-card::before {
+      content: ''; display: block;
+      height: 3px; background: var(--orange);
+      margin-bottom: 2rem;
+    }
+    .big-stat {
+      display: flex; flex-direction: column; gap: 2rem;
+    }
+    .big-stat-item {}
+    .big-stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem; line-height: 1; color: var(--cream);
+    }
+    .big-stat-num span { color: var(--orange); }
+    .big-stat-desc { font-size: 0.85rem; color: rgba(245,241,235,0.55); margin-top: 4px; }
+
+    /* ─── CTA BANNER ─── */
+    #cta-banner {
+      background: var(--orange);
+      padding: 5rem 5%;
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 3rem;
+      flex-wrap: wrap; position: relative; overflow: hidden;
+    }
+    #cta-banner::before {
+      content: '';
+      position: absolute; top: 0; right: 0; bottom: 0; left: 50%;
+      background: rgba(0,0,0,0.1);
+      clip-path: polygon(60px 0%, 100% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+    }
+    .cta-content { position: relative; z-index: 1; }
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 2px; color: white; line-height: 1;
+    }
+    .cta-subtitle {
+      font-size: 1rem; color: rgba(255,255,255,0.85);
+      margin-top: 0.75rem; font-weight: 300;
+    }
+    .cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+    .btn-white {
+      background: white; color: var(--orange);
+      text-decoration: none; padding: 1rem 2rem;
+      font-size: 0.95rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 8px;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: all 0.2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .btn-ghost-white {
+      color: white; text-decoration: none; padding: 1rem 2rem;
+      font-size: 0.95rem; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid rgba(255,255,255,0.6);
+      transition: all 0.2s;
+    }
+    .btn-ghost-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    /* ─── CONTACTO ─── */
+    #contacto {
+      padding: 7rem 5%;
+      background: var(--cream);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+    }
+    .contact-form-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 3rem; position: relative;
+    }
+    .contact-form-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--orange), var(--orange-light));
+    }
+    .form-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem; letter-spacing: 1px;
+      color: var(--steel); margin-bottom: 0.5rem;
+    }
+    .form-subtitle { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem; }
+    .full-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-mid); }
+    .form-group input, .form-group textarea, .form-group select {
+      border: 1px solid var(--border); background: var(--warm-white);
+      padding: 0.85rem 1rem; font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem; color: var(--text-dark);
+      outline: none; transition: border-color 0.2s;
+      appearance: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--orange); background: white; }
+    .form-group textarea { min-height: 110px; resize: vertical; }
+    .form-group select { cursor: pointer; }
+    .form-legal { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+
+    .contact-right {}
+    .contact-right .section-title { margin-bottom: 1rem; }
+    .contact-right .section-desc { margin-bottom: 3rem; }
+    .contact-blocks { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-block {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.5rem;
+      background: white; border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .contact-block:hover { border-color: var(--orange); }
+    .block-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--steel);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+    .block-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .block-value { font-size: 0.95rem; font-weight: 600; color: var(--steel); }
+    .block-value a { color: inherit; text-decoration: none; }
+    .block-value a:hover { color: var(--orange); }
+    .block-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; }
+
+    .whatsapp-btn {
+      display: flex; align-items: center; gap: 12px;
+      background: #25d366; color: white;
+      text-decoration: none; padding: 1rem 1.5rem;
+      font-weight: 700; font-size: 0.95rem;
+      margin-top: 2rem;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: all 0.2s;
+    }
+    .whatsapp-btn:hover { background: #20b858; transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0f1720;
+      padding: 4rem 5% 2rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem; padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(245,241,235,0.08);
+    }
+    .footer-brand .brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem; letter-spacing: 3px; color: var(--cream);
+    }
+    .footer-brand .sub { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); }
+    .footer-desc {
+      font-size: 0.85rem; color: rgba(245,241,235,0.4);
+      line-height: 1.7; margin-top: 1rem; max-width: 280px;
+    }
+    .footer-col-title {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 1.2rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-links a { color: rgba(245,241,235,0.45); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 2rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(245,241,235,0.25); }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { font-size: 0.75rem; color: rgba(245,241,235,0.25); text-decoration: none; transition: color 0.2s; }
+    .footer-legal a:hover { color: rgba(245,241,235,0.5); }
+
+    /* ─── WHATSAPP FLOAT ─── */
+    .whatsapp-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 99;
+      width: 58px; height: 58px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all 0.3s;
+      animation: floatBounce 3s ease-in-out infinite;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+    @keyframes floatBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── SUCCESS MESSAGE ─── */
+    .success-msg {
+      display: none; background: #ecfdf5; border: 1px solid #6ee7b7;
+      padding: 1rem 1.5rem; color: #065f46; font-size: 0.9rem;
+      margin-top: 1rem; border-radius: 2px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 120px 8% 5rem; max-width: 100%; }
+      #nosotros { grid-template-columns: 1fr; gap: 3rem; }
+      #nosotros::after { display: none; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 3rem; }
+      .process-steps::before { display: none; }
+      #contacto { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu {
+        position: fixed; top: 72px; left: 0; right: 0;
+        background: var(--steel);
+        padding: 2rem 5%;
+        display: none; flex-direction: column; gap: 1.5rem;
+        z-index: 99;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        color: var(--cream); text-decoration: none;
+        font-size: 1.1rem; font-weight: 600;
+        letter-spacing: 1px; text-transform: uppercase;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(245,241,235,0.08);
+      }
+      #trust-bar { gap: 1.5rem; justify-content: flex-start; overflow-x: auto; padding: 1rem 5%; }
+      .process-steps { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+      #cta-banner { text-align: center; justify-content: center; }
+      #cta-banner::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── MOBILE MENU ─── -->
+<nav>
+  <div class="nav-logo">
+    <span class="brand">Cerramientos del Norte</span>
+    <span class="sub">S.L.U. · Bizkaia</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#beneficios">Por qué nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#testimonios">Clientes</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="tel:944409314" class="nav-cta">📞 944 409 314</a>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#beneficios" onclick="toggleMenu()">Por qué nosotros</a>
+  <a href="#servicios" onclick="toggleMenu()">Servicios</a>
+  <a href="#testimonios" onclick="toggleMenu()">Clientes</a>
+  <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+  <a href="tel:944409314" style="color: var(--orange);">📞 944 409 314</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-diagonal"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge"><span>Empresa familiar · Basauri, Bizkaia</span></div>
+
+    <h1 class="hero-title">
+      CERRAMIENTOS<br>
+      QUE <span class="accent">PROTEGEN</span><br>
+      LO QUE MÁS<br>
+      IMPORTA
+    </h1>
+
+    <p class="hero-subtitle">
+      Soluciones de cerramiento industrial y comercial con
+      <strong>más de 30 años de experiencia</strong> en Bizkaia.
+      Empresa familiar. Resultados garantizados. Presupuesto <strong>sin compromiso</strong>.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">
+        ✉ Pedir presupuesto gratis
+      </a>
+      <a href="tel:944409314" class="btn-secondary">
+        📞 Llamar ahora
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">30+</span>
+        <span class="stat-label">Años de experiencia</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Satisfacción garantizada</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">⭐ 5</span>
+        <span class="stat-label">Valoración en Google</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <p class="contact-card-title">Solicita tu presupuesto</p>
+      <p class="contact-card-sub">Respuesta en menos de 24h</p>
+
+      <form class="mini-form" onsubmit="handleHeroForm(event)">
+        <input type="text" placeholder="Tu nombre" required />
+        <input type="tel" placeholder="Teléfono de contacto" required />
+        <select>
+          <option value="" disabled selected>Tipo de cerramiento</option>
+          <option>Cerramiento industrial</option>
+          <option>Puertas seccionales</option>
+          <option>Cortinas metálicas</option>
+          <option>Cerramientos exteriores</option>
+          <option>Otro</option>
+        </select>
+        <textarea placeholder="Describe brevemente tu proyecto o necesidad..."></textarea>
+        <button type="submit" class="btn-primary" style="justify-content:center;">
+          Enviar solicitud →
+        </button>
+        <p class="form-privacy">🔒 Tus datos están seguros. Solo los usamos para contactarte.</p>
+      </form>
+
+      <div class="contact-info-strip">
+        <div class="contact-item">
+          <span class="icon">📞</span>
+          <a href="tel:944409314">944 409 314</a>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📍</span>
+          <span>C/ Ibarra, Pol. Ind. Lapatza Pab. 4, Basauri</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TRUST BAR ─── -->
+<div id="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🏭</span> Empresa familiar</div>
+  <div class="trust-item"><span class="trust-icon">📅</span> +30 años de experiencia</div>
+  <div class="trust-item"><span class="trust-icon">📋</span> Presupuesto sin compromiso</div>
+  <div class="trust-item"><span class="trust-icon">🛡️</span> Trabajos garantizados</div>
+  <div class="trust-item"><span class="trust-icon">📍</span> Bizkaia y alrededores</div>
+</div>
+
+<!-- ─── BENEFICIOS ─── -->
+<section id="beneficios">
+  <div class="reveal">
+    <p class="section-label">Por qué elegirnos</p>
+    <h2 class="section-title">LA DIFERENCIA<br>QUE <span class="accent">SE NOTA</span></h2>
+    <p class="section-desc">No somos una gran empresa anónima. Somos una empresa familiar que cuida cada proyecto como si fuera el nuestro propio.</p>
+  </div>
+  <div class="benefits-grid reveal">
+    <div class="benefit-card">
+      <span class="benefit-icon">🏠</span>
+      <h3 class="benefit-title">Empresa familiar de confianza</h3>
+      <p class="benefit-text">Más de 30 años construyendo relaciones, no solo cerramientos. Nuestros clientes vuelven porque confían en nosotros. Cada obra recibe atención personalizada de principio a fin.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">⚖️</span>
+      <h3 class="benefit-title">Mejor relación calidad-precio</h3>
+      <p class="benefit-text">Materiales de primera calidad a precios competitivos. Presupuestos honestos, sin sorpresas. Lo que acordamos es lo que pagas. Sin letras pequeñas.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">🔧</span>
+      <h3 class="benefit-title">Profesionales especializados</h3>
+      <p class="benefit-text">Equipo técnico altamente cualificado con décadas de experiencia en cerramientos industriales y comerciales. Hacemos bien el trabajo a la primera.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">📞</span>
+      <h3 class="benefit-title">Atención directa y ágil</h3>
+      <p class="benefit-text">Sin intermediarios. Hablas directamente con quien va a hacer tu trabajo. Respuesta rápida a cualquier consulta, incidencia o urgencia.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">🗺️</span>
+      <h3 class="benefit-title">Conocemos Bizkaia</h3>
+      <p class="benefit-text">Llevamos décadas trabajando en el territorio. Conocemos las normativas locales, los polígonos industriales y las necesidades de las empresas de la zona.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">✅</span>
+      <h3 class="benefit-title">Estructura y responsabilidad</h3>
+      <p class="benefit-text">Una empresa sería, con buena estructura interna. Cumplimos plazos, mantenemos el orden en obra y entregamos proyectos correctamente terminados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICIOS ─── -->
+<section id="servicios">
+  <div class="reveal">
+    <p class="section-label">Nuestros servicios</p>
+    <h2 class="section-title">¿QUÉ PODEMOS<br>HACER <span class="accent">POR TI?</span></h2>
+    <p class="section-desc">Soluciones completas en cerramientos para empresas, industrias y particulares en Bizkaia y alrededores.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <span class="service-icon">🏗️</span>
+      <h3 class="service-title">Cerramientos industriales</h3>
+      <p class="service-text">Soluciones robustas para naves industriales, almacenes y polígonos. Diseñamos e instalamos cerramientos perimetrales que combinan seguridad y durabilidad con la mejor relación calidad-precio.</p>
+      <a href="#contacto" class="service-link">Pedir presupuesto →</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <span class="service-icon">🚪</span>
+      <h3 class="service-title">Puertas seccionales</h3>
+      <p class="service-text">Instalación de puertas seccionales para garajes, naves y almacenes. Automatización incluida. Ideales para optimizar el espacio y la seguridad de tu instalación industrial o comercial.</p>
+      <a href="#contacto" class="service-link">Pedir presupuesto →</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <span class="service-icon">🛡️</span>
+      <h3 class="service-title">Cortinas metálicas</h3>
+      <p class="service-text">Protección y seguridad para locales comerciales, talleres y garajes. Fabricación e instalación de cortinas metálicas a medida, con acabados de calidad y mecanismos de larga duración.</p>
+      <a href="#contacto" class="service-link">Pedir presupuesto →</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <span class="service-icon">🏢</span>
+      <h3 class="service-title">Cerramientos exteriores</h3>
+      <p class="service-text">Vallas, verjas y cerramientos perimetrales para todo tipo de propiedades. Materiales de primera calidad adaptados a las condiciones climáticas del norte. Diseño funcional y resistente.</p>
+      <a href="#contacto" class="service-link">Pedir presupuesto →</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <span class="service-icon">⚙️</span>
+      <h3 class="service-title">Mantenimiento y reparaciones</h3>
+      <p class="service-text">Servicio de mantenimiento preventivo y correctivo. Reparación de puertas, mecanismos y cerramientos de cualquier marca. Atendemos urgencias para minimizar el tiempo de inactividad.</p>
+      <a href="#contacto" class="service-link">Pedir presupuesto →</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <span class="service-icon">📐</span>
+      <h3 class="service-title">Proyectos a medida</h3>
+      <p class="service-text">¿Necesitas algo especial? Diseñamos y fabricamos soluciones personalizadas para proyectos singulares. Visita de obra gratuita y presupuesto sin compromiso para cualquier proyecto.</p>
+      <a href="#contacto" class="service-link">Pedir presupuesto →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROCESO ─── -->
+<section id="proceso">
+  <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+    <p class="section-label">Cómo trabajamos</p>
+    <h2 class="section-title">TU PROYECTO EN<br><span class="accent">4 PASOS</span></h2>
+    <p class="section-desc" style="max-width:100%">Un proceso sencillo y transparente, diseñado para que lo tengas todo claro desde el primer momento.</p>
+  </div>
+  <div class="process-steps reveal">
+    <div class="step active">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Contacto</h3>
+      <p class="step-text">Llámanos, escríbenos o rellena el formulario. Te respondemos en menos de 24 horas.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Visita de obra</h3>
+      <p class="step-text">Un técnico visita tu instalación gratuitamente para evaluar el proyecto in situ.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Presupuesto</h3>
+      <p class="step-text">Te enviamos un presupuesto detallado, claro y sin sorpresas. Sin compromiso.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3 class="step-title">Ejecución</h3>
+      <p class="step-text">Ejecutamos el trabajo en los plazos acordados, con la calidad que nos caracteriza.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIOS ─── -->
+<section id="testimonios">
+  <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 4rem;">
+    <p class="section-label">Clientes que confían en nosotros</p>
+    <h2 class="section-title">LO QUE DICEN<br>NUESTROS <span class="accent">CLIENTES</span></h2>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        «Llevamos <strong>34 años haciendo reformas</strong> y cuesta mucho encontrar una empresa de estas características. Es una empresa familiar, profesional con una
+        <strong>buena relación calidad-precio</strong>, responsables y con buena estructura de empresa. Me siento segura y bien atendida con ellos.»
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar">RV</div>
+        <div>
+          <div class="author-name">Raquel Vázquez</div>
+          <div class="author-role">Gerente · Egenor S.L.</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        «<strong>Muy profesionales.</strong> El trabajo quedó perfecto y en los plazos acordados. Sin duda los recomendaría a cualquier empresa que necesite cerramientos industriales de calidad.»
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JG</div>
+        <div>
+          <div class="author-name">José Luis García</div>
+          <div class="author-role">Cliente verificado · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">
+        «<strong>Grandes profesionales.</strong> Trato cercano, precio justo y un resultado excelente. Es de esas empresas con las que da gusto trabajar porque saben lo que hacen y lo hacen bien.»
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar">PG</div>
+        <div>
+          <div class="author-name">Pablo Garnacho</div>
+          <div class="author-role">Cliente verificado · Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal" style="text-align:center; margin-top:3rem;">
+    <p style="font-size:0.85rem; color: var(--text-muted); margin-bottom:1rem;">Valoración media en Google</p>
+    <div style="font-size:2rem; color:#f59e0b; letter-spacing:6px;">★★★★★</div>
+    <p style="font-size:1rem; color: var(--text-mid); margin-top:0.5rem;"><strong>5.0 / 5.0</strong> · Reseñas verificadas</p>
+  </div>
+</section>
+
+<!-- ─── SOBRE NOSOTROS ─── -->
+<section id="nosotros">
+  <div class="reveal">
+    <p class="section-label">Quiénes somos</p>
+    <h2 class="section-title">MÁS DE 30 AÑOS<br>A TU <span class="accent">SERVICIO</span></h2>
+    <p class="section-desc">Cerramientos del Norte S.L.U. es una empresa familiar con sede en Basauri, Bizkaia. Desde nuestros inicios, hemos apostado por la profesionalidad, la honestidad y la atención personalizada como pilares de nuestro negocio.</p>
+
+    <div class="nosotros-values">
+      <div class="value-row">
+        <div class="value-dot"></div>
+        <div class="value-content">
+          <div class="value-title">Empresa familiar</div>
+          <div class="value-text">Somos personas, no un número de expediente. Tratamos a cada cliente como nos gustaría que nos tratasen a nosotros.</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-dot"></div>
+        <div class="value-content">
+          <div class="value-title">Compromiso con la calidad</div>
+          <div class="value-text">Usamos materiales de primera calidad y aplicamos las mejores técnicas de instalación. El trabajo bien hecho es nuestra firma.</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-dot"></div>
+        <div class="value-content">
+          <div class="value-title">Transparencia total</div>
+          <div class="value-text">Sin cláusulas ocultas, sin costes inesperados. El presupuesto que te damos es el precio que pagas.</div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-dot"></div>
+        <div class="value-content">
+          <div class="value-title">Arraigados en Bizkaia</div>
+          <div class="value-text">Conocemos el territorio, las empresas y las necesidades locales. Eso marca la diferencia.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nosotros-right reveal">
+    <div class="nosotros-card">
+      <div class="big-stat">
+        <div class="big-stat-item">
+          <div class="big-stat-num">30<span>+</span></div>
+          <div class="big-stat-desc">Años de experiencia en cerramientos industriales y comerciales</div>
+        </div>
+        <div class="big-stat-item">
+          <div class="big-stat-num">⭐<span> 5.0</span></div>
+          <div class="big-stat-desc">Valoración perfecta en Google — clientes que avalan nuestro trabajo</div>
+        </div>
+        <div class="big-stat-item">
+          <div class="big-stat-num">100<span>%</span></div>
+          <div class="big-stat-desc">Presupuestos gratuitos, sin compromiso, con visita a obra incluida</div>
+        </div>
+      </div>
+      <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid rgba(245,241,235,0.1);">
+        <p style="font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; color: var(--orange); font-weight:700; margin-bottom:0.75rem;">Dónde estamos</p>
+        <p style="font-size:0.85rem; color:rgba(245,241,235,0.55); line-height:1.7;">
+          C/ Ibarra, Pol. Ind. Lapatza Pab. nº 4<br>
+          48970 Basauri, Bizkaia<br><br>
+          <a href="tel:944409314" style="color:var(--orange); font-weight:700; font-size:1.1rem; text-decoration:none;">944 409 314</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BANNER ─── -->
+<section id="cta-banner">
+  <div class="cta-content reveal">
+    <h2 class="cta-title">¿TIENES UN PROYECTO<br>EN MENTE?</h2>
+    <p class="cta-subtitle">Cuéntanoslo. La visita y el presupuesto son completamente gratuitos y sin compromiso.</p>
+  </div>
+  <div class="cta-actions reveal">
+    <a href="#contacto" class="btn-white">✉ Solicitar presupuesto</a>
+    <a href="tel:944409314" class="btn-ghost-white">📞 944 409 314</a>
+  </div>
+</section>
+
+<!-- ─── CONTACTO ─── -->
+<section id="contacto">
+  <div class="contact-right reveal">
+    <p class="section-label">Contacta con nosotros</p>
+    <h2 class="section-title">HABLEMOS DE<br>TU <span class="accent">PROYECTO</span></h2>
+    <p class="section-desc">Estamos aquí para ayudarte. Cuéntanos qué necesitas y te damos respuesta en menos de 24 horas.</p>
+
+    <div class="contact-blocks">
+      <div class="contact-block">
+        <div class="block-icon">📞</div>
+        <div>
+          <div class="block-label">Teléfono</div>
+          <div class="block-value"><a href="tel:944409314">944 409 314</a></div>
+          <div class="block-note">Lunes a viernes, horario comercial</div>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="block-icon">📍</div>
+        <div>
+          <div class="block-label">Dirección</div>
+          <div class="block-value">C/ Ibarra, Pol. Ind. Lapatza Pab. 4</div>
+          <div class="block-note">48970 Basauri, Bizkaia</div>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="block-icon">⏰</div>
+        <div>
+          <div class="block-label">Disponibilidad</div>
+          <div class="block-value">Lunes – Viernes</div>
+          <div class="block-note">Respuesta a solicitudes en menos de 24h</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://wa.me/34944409314?text=Hola,%20me%20gustaría%20solicitar%20información%20sobre%20cerramientos" class="whatsapp-btn" target="_blank" rel="noopener">
+      <span style="font-size:1.3rem;">💬</span>
+      Escríbenos por WhatsApp
+    </a>
+  </div>
+
+  <div class="contact-form-card reveal">
+    <h3 class="form-title">Solicita tu presupuesto</h3>
+    <p class="form-subtitle">Gratis, sin compromiso. Te respondemos en menos de 24 horas.</p>
+    <form class="full-form" id="mainContactForm" onsubmit="handleMainForm(event)" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Nombre *</label>
+          <input type="text" id="name" placeholder="Tu nombre" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Teléfono *</label>
+          <input type="tel" id="phone" placeholder="666 000 000" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="tu@empresa.com" />
+      </div>
+      <div class="form-group">
+        <label for="empresa">Empresa (opcional)</label>
+        <input type="text" id="empresa" placeholder="Nombre de tu empresa" />
+      </div>
+      <div class="form-group">
+        <label for="servicio">Tipo de servicio *</label>
+        <select id="servicio" required>
+          <option value="" disabled selected>Selecciona un servicio</option>
+          <option>Cerramientos industriales</option>
+          <option>Puertas seccionales</option>
+          <option>Cortinas metálicas</option>
+          <option>Cerramientos exteriores</option>
+          <option>Mantenimiento / Reparación</option>
+          <option>Proyecto a medida</option>
+          <option>No sé / Necesito asesoramiento</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="mensaje">Cuéntanos tu proyecto</label>
+        <textarea id="mensaje" placeholder="Describe brevemente qué necesitas, las dimensiones aproximadas, la ubicación, y cualquier detalle que consideres relevante..."></textarea>
+      </div>
+      <p class="form-legal">
+        🔒 Al enviar este formulario aceptas nuestra política de privacidad. Tus datos solo se utilizarán para atender tu solicitud y no serán cedidos a terceros.
+      </p>
+      <button type="submit" class="btn-primary" style="justify-content:center; width:100%; font-size:1rem; padding:1.1rem;">
+        Enviar solicitud de presupuesto →
+      </button>
+      <div class="success-msg" id="successMsg">
+        ✅ ¡Gracias! Hemos recibido tu solicitud. Te contactaremos en menos de 24 horas.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="brand">Cerramientos del Norte</div>
+      <div class="sub">S.L.U. · Empresa familiar</div>
+      <p class="footer-desc">Soluciones de cerramiento industrial y comercial en Bizkaia. Más de 30 años de experiencia, profesionalidad y confianza.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Servicios</p>
+      <ul class="footer-links">
+        <li><a href="#servicios">Cerramientos industriales</a></li>
+        <li><a href="#servicios">Puertas seccionales</a></li>
+        <li><a href="#servicios">Cortinas metálicas</a></li>
+        <li><a href="#servicios">Cerramientos exteriores</a></li>
+        <li><a href="#servicios">Mantenimiento</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Contacto</p>
+      <ul class="footer-links">
+        <li><a href="tel:944409314">📞 944 409 314</a></li>
+        <li><a href="#contacto">✉ Solicitar presupuesto</a></li>
+        <li><a href="https://wa.me/34944409314" target="_blank">💬 WhatsApp</a></li>
+        <li><a href="#nosotros">📍 Basauri, Bizkaia</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Cerramientos del Norte S.L.U. · C/ Ibarra, Pol. Ind. Lapatza Pab. 4, 48970 Basauri · 944 409 314</p>
+    <div class="footer-legal">
+      <a href="#">Aviso legal</a>
+      <a href="#">Política de privacidad</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── WHATSAPP FLOAT ─── -->
+<a href="https://wa.me/34944409314?text=Hola,%20me%20gustaría%20solicitar%20información%20sobre%20cerramientos" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">💬</a>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form handlers
+  function handleHeroForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = '✅ Solicitud enviada';
+    btn.style.background = '#065f46';
+    setTimeout(() => {
+      btn.textContent = 'Enviar solicitud →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 4000);
+  }
+
+  function handleMainForm(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    const msg = document.getElementById('successMsg');
+    btn.textContent = 'Enviando...';
+    btn.style.opacity = '0.7';
+    setTimeout(() => {
+      btn.style.display = 'none';
+      msg.style.display = 'block';
+      form.reset();
+    }, 1200);
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 80) {
+      nav.style.height = '60px';
+    } else {
+      nav.style.height = '72px';
+    }
+  });
+</script>
+</body>
+</html>
